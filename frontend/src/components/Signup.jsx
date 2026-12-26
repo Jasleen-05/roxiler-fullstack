@@ -106,6 +106,7 @@ export default function Signup() {
         >
           <option value="user">User</option>
           <option value="owner">Owner</option>
+          <option value="admin">Admin</option>
         </select>
 
         <button

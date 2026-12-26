@@ -19,7 +19,7 @@ router.post("/signup", async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: role === "owner" ? "owner" : "user",
+      role,
     });
 
     const { password: _, ...safeUser } = newUser.toJSON();
