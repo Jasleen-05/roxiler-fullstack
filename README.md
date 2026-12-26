@@ -133,4 +133,4 @@ User
 
 ##  👩‍💻 Author
 Jasleen Kaur Matharoo      
-📧 For queries: jasleen.matharoo@s.amity.edu
+📧 For queries: jasleenkaur11rps@gmail.com
