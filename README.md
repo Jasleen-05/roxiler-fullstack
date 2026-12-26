@@ -19,9 +19,9 @@ It includes authentication, user roles (**Admin, Owner, User**), light/dark mode
 ```
 roxiler-fullstack/
 │── backend/ # Express + PostgreSQL backend
-│ ├── models/ # Sequelize models (User, Store, Rating)
-│ ├── routes/ # Routes (auth, admin, user, owner)
-│ ├── server.js # App entry point
+│ ├── src/models/ # Sequelize models (User, Store, Rating)
+│ ├── src/routes/ # Routes (auth, admin, user, owner)
+│ ├── src/server.js # App entry point
 │ └── ...
 │
 │── frontend/ # React + Vite frontend
@@ -40,45 +40,76 @@ roxiler-fullstack/
 - **Frontend:** React, Vite, Tailwind CSS  
 - **Backend:** Node.js, Express, Sequelize ORM  
 - **Database:** PostgreSQL  
-- **Auth:** JWT, bcrypt
+- **Auth:** JWT, bcryptjs
 - **API Testing:** Postman
 
 ---
 
-## 🚀 Setup Instructions
+## 🚀 Run Locally
 
-### 1. Clone Repo
+### Prerequisites
+
+- Node.js and npm
+- A Neon PostgreSQL project and its pooled connection string
+
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/<your-username>/roxiler-fullstack.git
+git clone https://github.com/Jasleen-05/roxiler-fullstack.git
 cd roxiler-fullstack
 ```
-2. Backend Setup
+
+### 2. Configure the backend
+
+Create `backend/.env` and replace the placeholders with your Neon connection string and a long, random JWT secret:
+
+```env
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+JWT_SECRET=replace-with-a-long-random-secret
+PORT=5000
+```
+
+Keep this file private and do not commit it. The backend syncs its Sequelize models when it starts, creating the required tables if they are missing.
+
+### 3. Configure the frontend
+
+Create `frontend/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Use the backend origin only: do not add `/api` or a trailing slash. Keep this file local and do not commit it.
+
+### 4. Install and start the backend
+
+In one terminal:
+
 ```bash
 cd backend
 npm install
-```
-Create .env inside backend/:
-```
-DB_NAME=roxiler_db
-DB_USER=postgres
-DB_PASS=yourpassword
-DB_HOST=localhost
-JWT_SECRET=mysupersecretkey123
-PORT=5000
-RESEND_API_KEY=your_resend_api_key
-FROM_EMAIL=no-reply@yourdomain.com
-```
-Run backend:
-```
 npm start
 ```
-3. Frontend Setup
-```
+
+The backend listens on `http://localhost:5000`. Open that URL to check that it responds with `Roxiler API is running!`.
+
+### 5. Install and start the frontend
+
+In a second terminal, from the repository root:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open → http://localhost:5173
+
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+To check the frontend production build, run `npm run build` from `frontend/`.
+
+### Signup roles
+
+Signup currently allows users to choose User, Owner, or Admin. Anyone who can access the signup page can register as an admin, so restrict admin signup before exposing the app publicly.
 
 ---
 
