@@ -9,7 +9,7 @@ export default function RatingForm({ storeId, onRated }) {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:5000/api/user/rate/${storeId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/user/rate/${storeId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

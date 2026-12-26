@@ -39,7 +39,7 @@ export default function Signup() {
 
     try {
       // ✅ FIX: correct endpoint
-      const res = await fetch("http://localhost:5000/api/auth/signup", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, address, password, role }),
@@ -106,7 +106,6 @@ export default function Signup() {
         >
           <option value="user">User</option>
           <option value="owner">Owner</option>
-          <option value="admin">Admin</option>
         </select>
 
         <button

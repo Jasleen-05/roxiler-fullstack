@@ -19,10 +19,11 @@ router.post("/signup", async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role,
+      role: role === "owner" ? "owner" : "user",
     });
 
-    res.json({ message: "Signup successful", user: newUser });
+    const { password: _, ...safeUser } = newUser.toJSON();
+    res.json({ message: "Signup successful", user: safeUser });
   } catch (err) {
     console.error("❌ Signup error:", err);
     res.status(500).json({ message: "Server error" });
@@ -46,7 +47,8 @@ router.post("/login", async (req, res) => {
       { expiresIn: "1d" }
     );
 
-    res.json({ token, user });
+    const { password: _, ...safeUser } = user.toJSON();
+    res.json({ token, user: safeUser });
   } catch (err) {
     console.error("❌ Login error:", err);
     res.status(500).json({ message: "Server error" });

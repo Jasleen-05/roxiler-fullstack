@@ -1,12 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-const sequelize = require("./config/db");
-
-// Models
-require("./models/User");
-require("./models/Store");
-require("./models/Rating");
+const { sequelize } = require("./models");
 
 dotenv.config();
 
@@ -27,8 +22,7 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-sequelize.sync().then(() => {
-  app.listen(PORT, () =>
-    console.log(`🚀 Server running on http://localhost:${PORT}`)
-  );
-});
+if (require.main === module) {
+  sequelize.sync().then(() => app.listen(PORT));
+}
+module.exports = app;
