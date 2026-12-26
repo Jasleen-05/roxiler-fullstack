@@ -9,6 +9,7 @@ It includes authentication, user roles (**Admin, Owner, User**), light/dark mode
 - 🔑 **Authentication (Signup/Login)** with JWT & bcrypt  
 - 🌓 **Light/Dark Mode** using Tailwind CSS  
 - 👤 **User Dashboard** – search stores, rate stores, update password  
+- ⚙️ **Account Settings** – update address or delete your account
 - 🛠 **Admin Dashboard** – manage users & stores  
 - 🏬 **Owner Dashboard** – manage owned stores   
 - 🎨 Modern UI with Tailwind + Context API  

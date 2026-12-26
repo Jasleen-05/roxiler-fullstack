@@ -162,4 +162,43 @@ router.put("/password", auth, async (req, res) => {
   }
 });
 
+// Update the signed-in user's address
+router.put("/profile", auth, async (req, res) => {
+  try {
+    const { address } = req.body;
+    if (typeof address !== "string") {
+      return res.status(400).json({ message: "Address must be text" });
+    }
+    if (address.length > 400) {
+      return res.status(400).json({ message: "Address cannot exceed 400 characters" });
+    }
+
+    const user = await User.findByPk(req.user.id);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    user.address = address.trim() || null;
+    await user.save();
+
+    const { password: _, ...safeUser } = user.toJSON();
+    res.json({ message: "Address updated", user: safeUser });
+  } catch (err) {
+    console.error("❌ Error updating profile:", err);
+    res.status(500).json({ message: "Error updating profile" });
+  }
+});
+
+// Delete only the signed-in user's account
+router.delete("/account", auth, async (req, res) => {
+  try {
+    const user = await User.findByPk(req.user.id);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    await user.destroy();
+    res.json({ message: "Account deleted" });
+  } catch (err) {
+    console.error("❌ Error deleting account:", err);
+    res.status(500).json({ message: "Error deleting account" });
+  }
+});
+
 module.exports = router;

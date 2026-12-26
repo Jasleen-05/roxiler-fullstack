@@ -9,6 +9,7 @@ import UserDashboard from "./pages/UserDashboard";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import UserProfile from "./components/UserProfile";
 import OwnerProfile from "./pages/OwnerProfile";
+import AccountSettings from "./pages/AccountSettings";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function Home() {
@@ -76,6 +77,15 @@ export default function App() {
               to="/stores"
             >
               Stores
+            </Link>
+          )}
+
+          {user && (
+            <Link
+              className="px-3 py-2 text-white hover:bg-white hover:text-blue-600 rounded-lg"
+              to="/account"
+            >
+              Account
             </Link>
           )}
 
@@ -163,6 +173,14 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/stores" element={<StoreList />} />
+          <Route
+            path="/account"
+            element={
+              <ProtectedRoute>
+                <AccountSettings />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Dashboards */}
           <Route
