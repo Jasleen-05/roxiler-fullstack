@@ -3,6 +3,10 @@
 A full-stack web application built with **React (frontend)** and **Node.js + Express + PostgreSQL (backend)**.  
 It includes authentication, user roles (**Admin, Owner, User**), light/dark mode support, and role-based dashboards.
 
+## 🌐 Live App
+
+[Open the deployed Roxiler app](https://roxiler-fullstack-or7q.vercel.app)
+
 ---
 
 ## ✨ Features
@@ -11,7 +15,7 @@ It includes authentication, user roles (**Admin, Owner, User**), light/dark mode
 - 👤 **User Dashboard** – search stores, rate stores, update password  
 - ⚙️ **Account Settings** – update address or delete your account
 - 🛠 **Admin Dashboard** – manage users & stores  
-- 🏬 **Owner Dashboard** – manage owned stores   
+- 🏬 **Owner Dashboard** – manage owned stores  
 - 🎨 Modern UI with Tailwind + Context API  
 
 ---
